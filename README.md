@@ -1,39 +1,34 @@
 # Slack Tide
 
-A story RPG in the style of late-1990s console adventures: real-time 3D characters walking through pre-rendered pictures. Three chapters, eight screens, three puzzles. It runs in the browser, on a phone or a computer.
+A story RPG in the style of late-1990s console adventures: real-time 3D characters walking through pre-rendered pictures. Three chapters, eight screens, three puzzles.
 
-## Play it on your computer
+**Play:** https://samousse7.github.io/slack-tide/
 
-    cd site
-    python3 -m http.server 8000
+It runs in the browser, on a phone or a computer. Every push to `main` updates it.
 
-Then open http://localhost:8000. You need to be online, because three.js is loaded from a CDN. Opening `index.html` by double-clicking won't work, browsers block that.
-
-## Play it online
-
-Every push to `main` that changes `site/` updates https://samousse7.github.io/slack-tide/ (once Settings, Pages, Source is set to GitHub Actions).
-
-## What is where
+## The game
 
 | Path | What it is |
 | --- | --- |
-| `site/` | The whole game. This is the only folder needed to host it. |
-| `site/js/story.js` | All dialogue, items, prices, coins, exits and hints. Start here to change the story. |
-| `site/js/puzzles.js` | The rules and moving parts of the chapter three puzzles. |
-| `site/js/engine.js` | Drawing, walking, saving, menus. |
-| `site/js/hero.js` | Character animation. |
-| `scene.py` | The orrery hall in Blender. |
-| `harbour.py`, `loft.py`, `market.py`, `wenna.py`, `slip.py`, `tower.py`, `works.py` | The other seven screens. |
-| `lib.py` | Materials, props and render settings shared by those seven. |
-| `rooms.py` | Cameras, lights and walkable areas. |
-| `bakeroom.py` | Turns Blender output into the files the game loads. |
-| `sculpt.py`, `sculpt_people.py` | The characters. |
-| `blend/` | The cottage attic as a Blender file, to practise on (Blender 5.3 or later). |
-| `tests/` | Scripts that play the game and check the puzzles. |
+| `index.html` | The page: title, buttons, menus. |
+| `js/story.js` | Dialogue, items, prices, coins, exits and hints. Start here to change the story. |
+| `js/puzzles.js` | The rules and moving parts of the chapter three puzzles. |
+| `js/engine.js` | Drawing, walking, saving, menus. |
+| `js/hero.js` | Character animation. |
+| `rooms/`, `people/`, `hero.json` | Pictures, depth maps and characters, made by the scripts in `tools/`. |
 
-## Rebuild a screen
+To run it on your computer, type `python3 -m http.server 8000` in this folder and open http://localhost:8000. Double-clicking `index.html` won't work, browsers block that.
 
-Uses Python 3.13.
+## tools/
+
+Not needed to play. These scripts make the pictures and characters, using Python 3.13. Run them from inside `tools/`.
+
+- `scene.py` is the orrery hall. `harbour.py`, `loft.py`, `market.py`, `wenna.py`, `slip.py`, `tower.py` and `works.py` are the other screens, and `lib.py` is what those seven share.
+- `rooms.py` sets cameras, lights and walkable areas. `bakeroom.py` turns Blender output into the files the game loads.
+- `sculpt.py` and `sculpt_people.py` make the characters.
+- `blend/` has the cottage attic as a Blender file, to practise on (Blender 5.3 or later).
+
+To rebuild a screen:
 
     pip install -r requirements.txt
     python3 slip.py preview      # quick look, in build/slip/preview.exr
@@ -44,10 +39,10 @@ Uses Python 3.13.
     python3 rooms.py slip
     python3 bakeroom.py slip
 
-The market street and Wenna's house also need `python3 market.py albedo` (or `wenna.py`), used for their live lamps. Raw renders go in `build/`, which is not in git because it gets very large.
+The market street and Wenna's house also need `albedo`, used for their live lamps. Raw renders go in `tools/build/`, which is not in git because it gets very large.
 
-## Test
+To test:
 
     python3 -m playwright install chromium
     node tests/puzzles.mjs       # tries every puzzle state
-    python3 tests/chapter1.py    # plays a chapter; also chapter2, chapter3, chapter3_ending and touch
+    python3 tests/chapter1.py    # also chapter2, chapter3, chapter3_ending and touch

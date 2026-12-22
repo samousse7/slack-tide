@@ -1,4 +1,4 @@
-"""Sculpts the main character as smooth solid shapes, then turns them into one skinned mesh -> site/hero.json
+"""Sculpts the main character as smooth solid shapes, then turns them into one skinned mesh -> ../hero.json
 Axes here match the game: x = his left, y = up, z = forward. Units are metres."""
 import numpy as np, json, struct, math
 from skimage.measure import marching_cubes
@@ -196,4 +196,4 @@ def build(PARTS,COL,path,about,tipc='#6a3d50',dark=True):
     hd=json.dumps(dict(n=len(V),t=len(T),lo=lo.tolist(),hi=hi.tolist(),bones=[[j[0],j[1],*[round(float(c),5) for c in j[2:]]] for j in J]),separators=(',',':')).encode(); hd+=b' '*(-len(hd)%4)
     blob=struct.pack('<I',len(hd))+hd+pad4(np.pad(q,((0,0),(0,1))).tobytes())+pad4(np.pad(nq,((0,0),(0,1))).tobytes())+(np.clip(C,0,1)*255).round().astype(np.uint8).tobytes()+pad4(np.pad(BI[:,:4],((0,0),(0,0))).tobytes())+BW.tobytes()+pad4(BI[:,4].tobytes())+pad4(T.astype(np.uint16).tobytes())
     import base64; json.dump(dict(about=about+' mesh is base64: header, then positions, normals, colours, bones and triangles.',mesh=base64.b64encode(blob).decode()),open(path,'w')); print('total verts',len(V),'tris',len(T),'KB',len(blob)//1024,'height',lo[1],hi[1])
-if __name__=='__main__': build(PARTS,COL,'site/hero.json','The main character, made by sculpt.py.')
+if __name__=='__main__': build(PARTS,COL,'../hero.json','The main character, made by sculpt.py.')

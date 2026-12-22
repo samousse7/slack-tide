@@ -1,7 +1,7 @@
-"""The townspeople, sculpted with the same tools as the main character -> site/people/<name>.json"""
+"""The townspeople, sculpted with the same tools as the main character -> ../people/<name>.json"""
 from sculpt import *
 import os, sys
-os.makedirs('site/people',exist_ok=True)
+os.makedirs('../people',exist_ok=True)
 xyz=lambda P:P.T
 def off(f,k): return lambda P:f(P)-k
 def fat(f,k): return lambda P:f(P*A(1/k,1,1/k))*min(k,1)
@@ -83,4 +83,4 @@ fenn=[*skin('#eebf9f'),('hair',side,bx(-.11,1.50,-.14,.11,1.70,.10),.0042,1000,(
  ('collar:n',neckring(1.452,.080,.074,.017,.2),bx(-.12,1.41,-.12,.12,1.50,.11),.0040,600,(12,'#c9563c'),0),('coat:apron',fap,bx(-.17,.50,.0,.17,1.35,.26),.0056,2200,(12,'#3b6a8c'),0),('sleeve',lambda P:armshort(P)-.006,SB,.0056,900,(12,'#ece3cf'),1),('sleeve:r',lambda P:rolled(P)-.004,bx(.16,1.02,-.10,.33,1.18,.10),.0044,420,(12,'#ded3bb'),1),('sleeve:f',lambda P:fore(P)-.005,bx(.18,.85,-.07,.35,1.16,.08),.0046,500,(0,'#eebf9f'),1),('trousers',off(trousers,.010),bx(-.20,.30,-.15,.20,1.04,.15),.0068,1700,(12,'#5a4a3c'),0),*shoes('#5b3b28')]
 for n,p,t in (('keeper',grey,'#d5dde4'),('bram',bram,'#e6e8e4'),('wenna',wenna,'#6b4636'),('odile',odile,'#5a4140'),('fenn',fenn,'#cf8042')):
     if len(sys.argv)>1 and n not in sys.argv[1:]: continue
-    print('==',n); build(p,COL,f'site/people/{n}.json',f'{n}, made by sculpt_people.py.',t,False)
+    print('==',n); build(p,COL,f'../people/{n}.json',f'{n}, made by sculpt_people.py.',t,False)

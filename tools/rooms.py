@@ -1,4 +1,4 @@
-"""Walkmeshes + camera data for every screen -> site/rooms/<name>/room.json"""
+"""Walkmeshes + camera data for every screen -> ../rooms/<name>/room.json"""
 import json, math, os, sys
 from shapely.geometry import Polygon, Point, box
 from shapely.ops import unary_union
@@ -68,7 +68,7 @@ def layered(name,r):
             co=list(q.simplify(.012).coords)
             if q.length>.01: E.append([[round(x,3),round(y,3),round(h(x,y),3)] for x,y in co])
     d={k:r[k] for k in ('cam','target','vfov','size','near','far','start','kind','light','lamps','grid','night','layers') if k in r}; d.update(sun=[round(x,5) for x in nrm(r['sun'])],verts=V,tris=T,edge=E)
-    os.makedirs(f'site/rooms/{name}',exist_ok=True); json.dump(d,open(f'site/rooms/{name}/room.json','w'),separators=(',',':')); print(name,'tris',len(T),'edges',[len(e) for e in E])
+    os.makedirs(f'../rooms/{name}',exist_ok=True); json.dump(d,open(f'../rooms/{name}/room.json','w'),separators=(',',':')); print(name,'tris',len(T),'edges',[len(e) for e in E])
 def build(name):
     r=ROOMS[name]
     if r.get('layers'): return layered(name,r)
@@ -92,6 +92,6 @@ def build(name):
                     for t in constrained_delaunay_triangles(p).geoms: T.append([vid(x,y,h(x,y)) for x,y in list(t.exterior.coords)[:3]])
     E=W.simplify(.012); edge=[[[round(a,3) for a in q] for q in ring.coords] for ring in [E.exterior,*E.interiors]]
     d={k:r[k] for k in ('cam','target','vfov','size','near','far','start','kind','light','lamps','grid','night') if k in r}; d.update(sun=[round(x,5) for x in nrm(r['sun'])],verts=V,tris=T,edge=edge)
-    os.makedirs(f'site/rooms/{name}',exist_ok=True); json.dump(d,open(f'site/rooms/{name}/room.json','w'),separators=(',',':'))
+    os.makedirs(f'../rooms/{name}',exist_ok=True); json.dump(d,open(f'../rooms/{name}/room.json','w'),separators=(',',':'))
     print(name,'tris',len(T),'area',round(W.area,1),'other bits',[round(p.area,1) for p in parts],'front edge y',[round(g(u,v1)[1],2) for u in (.1,.5,.9)])
 for n in (sys.argv[1:] or ROOMS): build(n)

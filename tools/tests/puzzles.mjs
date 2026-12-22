@@ -1,4 +1,4 @@
-import * as P from '../site/js/puzzles.js';
+import * as P from '../../js/puzzles.js';
 // pontoons: every state must be solvable, and the hint must be right from all of them
 let bad=0,n=0; const seen=new Map([[String(P.PON0),0]]), q=[P.PON0]; for(const s of q){ n++; let t=s; P.turnsLeft(s).forEach((k,i)=>{for(;k--;)t=P.pull(t,i)}); if(!P.level_(t)) bad++; for(let i=0;i<3;i++){const u=P.pull(s,i); if(!seen.has(String(u))){seen.set(String(u),seen.get(String(s))+1); q.push(u)}} }
 console.log('pontoons',n,'states, hint wrong in',bad,'turns from start',P.turnsLeft(P.PON0), 'shortest',Math.min(...q.filter(P.level_).map(s=>seen.get(String(s)))));

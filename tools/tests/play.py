@@ -1,4 +1,4 @@
-# Plays the game in headless Chrome. Run tests from the repo folder: python3 tests/chapter1.py
+# Plays the game in headless Chrome. Run tests from the tools folder: python3 tests/chapter1.py
 import http.server, threading, functools, sys, json, os
 os.makedirs('build',exist_ok=True)
 CHROME=os.environ.get('CHROME'); THREE=os.environ.get('THREE_MODULE')      # optional: path to a browser, and to an offline copy of three.module.min.js
@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*a): pass
 Q.extensions_map={**Q.extensions_map,'.js':'text/javascript'}
-srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory='site')); threading.Thread(target=srv.serve_forever,daemon=True).start()
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',0),functools.partial(Q,directory='..')); threading.Thread(target=srv.serve_forever,daemon=True).start()
 URL=f'http://127.0.0.1:{srv.server_port}/index.html'
 HELP='''window.T=async(s)=>{for(let i=0;i<s*30;i++){game.step(1/30); if(i%10===0) await new Promise(r=>setTimeout(r,0))}};
 window.at=(x,y,yaw)=>{Object.assign(game.st,{x,y,yaw:yaw??game.st.yaw,v:0,pan:null,z:game.heightAt(x,y)??0})};
