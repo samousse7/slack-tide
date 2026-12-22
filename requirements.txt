@@ -1,0 +1,9 @@
+bpy==5.3.1
+numpy
+opencv-python
+OpenEXR
+shapely
+scikit-image
+fast-simplification
+cairocffi
+playwright

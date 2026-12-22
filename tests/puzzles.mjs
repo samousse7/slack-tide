@@ -1,0 +1,6 @@
+import * as P from '../site/js/puzzles.js';
+// pontoons: every state must be solvable, and the hint must be right from all of them
+let bad=0,n=0; const seen=new Map([[String(P.PON0),0]]), q=[P.PON0]; for(const s of q){ n++; let t=s; P.turnsLeft(s).forEach((k,i)=>{for(;k--;)t=P.pull(t,i)}); if(!P.level_(t)) bad++; for(let i=0;i<3;i++){const u=P.pull(s,i); if(!seen.has(String(u))){seen.set(String(u),seen.get(String(s))+1); q.push(u)}} }
+console.log('pontoons',n,'states, hint wrong in',bad,'turns from start',P.turnsLeft(P.PON0), 'shortest',Math.min(...q.filter(P.level_).map(s=>seen.get(String(s)))));
+const sol=[]; let white=0; for(let i=0;i<256;i++){const s=[i>>6&3,i>>4&3,i>>2&3,i&3], e=P.trace(s); if(e.end==='blue')sol.push(s.join()); if(e.end==='white')white++; if(e.segs.length>7)console.log('long',s,e.segs.length)} console.log('mirrors: blue',sol,'white',white);
+const T=new Map([['8,0,0',1]]), tq=[P.TANK0]; let stuck=0,mx=0; for(const s of tq){const w=P.nextPour(s); if(!w)stuck++; else mx=Math.max(mx,w.length); for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(a!==b&&s[a]&&s[b]<P.CAP[b]){const u=P.pour(s,a,b); if(!T.has(String(u))){T.set(String(u),1);tq.push(u)}}} console.log('tanks',tq.length,'states, stuck',stuck,'from start',P.nextPour(P.TANK0).length,'worst',mx);
