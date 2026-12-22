@@ -9,6 +9,10 @@ A story RPG in the style of late-1990s console adventures: real-time 3D characte
 
 Then open http://localhost:8000. You need to be online, because three.js is loaded from a CDN. Opening `index.html` by double-clicking won't work, browsers block that.
 
+## Play it online
+
+Every push to `main` that changes `site/` updates https://samousse7.github.io/slack-tide/ (once Settings, Pages, Source is set to GitHub Actions).
+
 ## What is where
 
 | Path | What it is |
