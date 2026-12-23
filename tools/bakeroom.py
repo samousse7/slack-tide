@@ -2,7 +2,7 @@
 import OpenEXR, numpy as np, cv2, os, sys, json
 n=sys.argv[1]; J=json.load(open(f'../rooms/{n}/room.json')); W,H=J['size']; NEAR,FAR=J['near'],J['far']
 D={'hall':'build/'}.get(n,f'build/{n}/'); O=f'../rooms/{n}/'
-CFG=dict(hall=dict(exp=.92,beam=.040,glow=.20,sat=1.12,haze=0),harbour=dict(exp=.80,beam=0,glow=.10,sat=1.18,haze=1/1400),loft=dict(exp=1.15,beam=.055,glow=.16,sat=1.08,haze=0),market=dict(exp=2.15,beam=0,glow=.12,sat=1.12,haze=0),slip=dict(exp=1.9,beam=0,glow=.14,sat=1.12,haze=0),tower=dict(exp=1.45,beam=0,glow=.14,sat=1.06,haze=0),works=dict(exp=1.65,beam=0,glow=.14,sat=1.08,haze=0),wenna=dict(exp=1.45,beam=0,glow=.14,sat=1.02,haze=0))[n]
+CFG=dict(hall=dict(exp=.92,beam=.040,glow=.20,sat=1.12,haze=0),harbour=dict(exp=.80,beam=0,glow=.10,sat=1.18,haze=1/1400),loft=dict(exp=1.15,beam=.055,glow=.16,sat=1.08,haze=0),market=dict(exp=2.15,beam=0,glow=.12,sat=1.12,haze=0),basin=dict(exp=.88,beam=0,glow=.10,sat=1.10,haze=1/1400),slip=dict(exp=1.9,beam=0,glow=.14,sat=1.12,haze=0),tower=dict(exp=1.45,beam=0,glow=.14,sat=1.06,haze=0),works=dict(exp=1.65,beam=0,glow=.14,sat=1.08,haze=0),wenna=dict(exp=1.45,beam=0,glow=.14,sat=1.02,haze=0))[n]
 def part(f,k):
     for p in OpenEXR.File(D+f+'.exr').parts:
         if k in p.name() and 'sun' not in p.name(): return list(p.channels.values())[0].pixels

@@ -39,6 +39,10 @@ ROOMS=dict(
  works=dict(cam=(.6,-9.6,6.0),target=(0,2.4,1.45),vfov=31.0,size=(1620,1080),near=5,far=30,sun=(-.3,.4,-.85),start=(0,-.4),kind=1,night=1,view=(.03,.97,.2,.95),grid=(-5,-2.4,5,4.7),
   light=dict(up=[.36,.46,.46],dn=[.20,.26,.24],fill=[.34,.40,.40],sun=[0,0,0]),lamps=[[-4.3,.9,2.6,.7],[4.3,.9,2.6,.7],[4.3,3.5,3.0,.7],[-4.3,3.5,3.0,.6]],
   reg=[(box(-3.85,-2.2,4.7,4.45),f0)],ob=[B(x-.6,1.05,x+.6,3.3,r=.22) for x in (-2.05,0,2.0)]+[P(4.45,2.5,.52),P(4.5,1.7,.46),B(3.95,-1.0,4.8,-.2,r=.18),box(3.3,4.2,3.85,4.7).buffer(.1),box(-4.6,.5,-4.2,1.2).buffer(.15),box(4.3,.5,5,1.2).buffer(.12)]),
+ basin=dict(cam=(0,-24,9.6),target=(0,2.6,.62),vfov=23.6,size=(2430,1080),near=16,far=400,sun=(.58,.50,-.66),start=(-.5,4.4),kind=1,view=(.012,.988,.05,1.35),grid=(-13.5,-5,13.5,8),stairs=[-9.2,1.7,-5.1,3.05],
+  light=dict(up=[.50,.60,.66],dn=[.40,.34,.26],fill=[.38,.35,.30],sun=[2.0,1.55,1.05]),lamps=[[.3,3.75,3.22,-9,'lampLit']],
+  reg=[(box(-12.6,3.3,12.6,8.0),f0),(box(-10.1,2.0,-9.2,3.3),f0),(box(-9.2,2.0,-5.17,2.78),lambda x,y:-(x+9.2)/4.03*2.6),(box(-5.17,1.35,-4.5,2.72),lambda x,y:-2.62),(box(-4.5,-3.6,11.6,2.72),lambda x,y:-2.60-.055*(2.8-y)),(box(-11.6,-3.6,-4.5,1.35),lambda x,y:-2.60-.055*(2.8-y))],
+  ob=[P(.3,3.75,.42),B(-2.0,5.05,-1.1,5.5,r=.16),P(6.9,4.6,.32),P(6.9,5.6,.34)]+[P(x,3.25,.40) for x in (-7.4,-4.6,2.4,5.4,11.6)]+[P(3.35,4.35,.52),B(8.5,6.2,10.2,7.2,r=.16),P(9.4,5.7,.45),P(-6.9,6.7,.60),P(-6.1,6.8,.55),P(-11.9,6.4,.66),P(-12.8,6.7,.5),P(12.9,5.3,.62),P(10.9,6.7,.55),P(4.6,6.9,.52),box(-10.35,1.4,-5.1,1.95)]+[P(x,2.15,.5) for x in (-3.2,.3,3.8)]+[P(1.7,-1.6,1.0),P(-1.3,-3.5,.8),box(-14,-4,-7.9,-2.7).buffer(.1),P(5.0,-4.6,1.0),P(-12.6,-.4,1.1)]+[P(x,8.1,.5) for x in (-11.2,-7.7,-.9,3.0,8.6,2.2)]),
  loft=dict(cam=(1.35,-6.6,4.5),target=(-.12,2.45,1.02),vfov=29.5,size=(1620,1080),near=4,far=20,sun=(.86,-.16,-.60),start=(-.6,.35),kind=1,view=(.04,.95,.2,.965),grid=(-3,-1.6,3,4.6),
   light=dict(up=[.40,.38,.34],dn=[.32,.22,.15],fill=[.40,.34,.26],sun=[2.7,2.0,1.2]),lamps=[[-2.6,2.12,1.1,1.1],[-2.62,2.12,1.12,-9]],
   reg=[(box(-2.72,-1.5,2.75,4.2),f0)],
@@ -91,7 +95,7 @@ def build(name):
                     if p.geom_type!='Polygon' or p.area<.001: continue
                     for t in constrained_delaunay_triangles(p).geoms: T.append([vid(x,y,h(x,y)) for x,y in list(t.exterior.coords)[:3]])
     E=W.simplify(.012); edge=[[[round(a,3) for a in q] for q in ring.coords] for ring in [E.exterior,*E.interiors]]
-    d={k:r[k] for k in ('cam','target','vfov','size','near','far','start','kind','light','lamps','grid','night') if k in r}; d.update(sun=[round(x,5) for x in nrm(r['sun'])],verts=V,tris=T,edge=edge)
+    d={k:r[k] for k in ('cam','target','vfov','size','near','far','start','kind','light','lamps','grid','night','stairs') if k in r}; d.update(sun=[round(x,5) for x in nrm(r['sun'])],verts=V,tris=T,edge=edge)
     os.makedirs(f'../rooms/{name}',exist_ok=True); json.dump(d,open(f'../rooms/{name}/room.json','w'),separators=(',',':'))
     print(name,'tris',len(T),'area',round(W.area,1),'other bits',[round(p.area,1) for p in parts],'front edge y',[round(g(u,v1)[1],2) for u in (.1,.5,.9)])
 for n in (sys.argv[1:] or ROOMS): build(n)
