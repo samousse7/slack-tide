@@ -12,6 +12,7 @@ It runs in the browser, on a phone or a computer. Every push to `main` updates i
 | --- | --- |
 | `index.html` | The page: title, buttons, menus. |
 | `js/story.js` | Dialogue, items, prices, coins, exits and hints. Start here to change the story. |
+| `js/guide.js` | The opening cards, the goal shown under the picture, and where the marker points. |
 | `js/puzzles.js` | The rules and moving parts of the chapter three puzzles. |
 | `js/day.js` | The tide book: its rules, dialogue and boats. The rules are at the top. |
 | `js/sound.js` | All sound and music, made live in the browser. No recordings. |
@@ -48,5 +49,6 @@ To test:
     python3 -m playwright install chromium
     node tests/puzzles.mjs       # tries every puzzle state
     python3 tests/chapter1.py    # also chapter2, chapter3, chapter3_ending and touch
+    python3 tests/follow.py      # finishes the game by following only the goal and marker
     python3 tests/tide_book.py   # plays three different days
     python3 tests/listen.py      # writes the sound to .wav files in build/

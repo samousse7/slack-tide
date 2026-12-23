@@ -85,10 +85,6 @@ export const hints=g=>{ const f=g.f; if(!f.c3||f.done3) return [];
   if(f.slipSeen&&!f.p1){ const n=P.turnsLeft(f.pon||P.PON0), w=['first','second','third'].map((q,i)=>n[i]?'the '+q+' winch '+times(n[i]):'').filter(Boolean); return [...(g.has('crank')||f.crankIn?[]:['The third winch has no handle. Somebody tidy would have put it somewhere dry, behind something.']),'Only the first winch moves the coral pontoon, and only the third moves the cream one. Get the ends right and let the middle go wrong for a while.','From where it stands now: turn '+w.join(', then ')+'.'] }
   return [] };
 
-export const intro=async g=>{
-  await g.say('','You set out three days ago to deliver a book.','It was twenty to four when you left.','It is twenty to four now.');
-};
-
 const ending=async g=>{
   g.take('gear');
   await g.say('','The gear drops into place with a small, exact click.');

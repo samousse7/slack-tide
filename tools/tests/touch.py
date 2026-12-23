@@ -1,9 +1,8 @@
 from play import *
 def go(pg):
-    pg.click('#start'); pg.wait_for_function('game.room==="hall"&&!document.querySelector("#say").hidden',timeout=30000)
-    for i in range(14):
-        if pg.evaluate('document.querySelector("#say").hidden'): break
-        pg.tap('#act') if pg.is_enabled('#act') else None; pg.wait_for_timeout(350)
+    pg.evaluate('window.keepCards=1'); pg.click('#start')
+    for i in range(4): pg.tap('#openN'); pg.wait_for_timeout(300)          # the four opening cards
+    pg.wait_for_function('game.room==="hall"&&!game.busy',timeout=30000); print('goal:',pg.inner_text('#aimT'))
     print('intro done, busy=',pg.evaluate('game.busy'))
     bb=pg.locator('#stick').bounding_box(); cx,cy=bb['x']+66,bb['y']+66; pg.mouse.move(cx,cy); pg.mouse.down(); pg.mouse.move(cx,cy-50); pg.wait_for_timeout(5000); pg.mouse.up(); print('walked to',pg.evaluate('[game.st.x,game.st.y,game.st.z]'))
     pg.click('#menuB'); pg.wait_for_timeout(500); pg.screenshot(path='build/m1.jpg',type='jpeg'); pg.click('[data-v="1"]'); pg.click('#retro'); pg.click('#shut'); pg.wait_for_timeout(1500); pg.screenshot(path='build/m2.jpg',type='jpeg')

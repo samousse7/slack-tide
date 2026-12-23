@@ -15,6 +15,7 @@ window.talk=async(choices=[],max=60)=>{ // press the action button and click thr
   await T(.3); if(!game.near) {log.push('NOTHING NEAR'); return} game.use(); await T(.1);
   for(let i=0;i<max;i++){ await T(.1); const o=[...document.querySelectorAll('#opts2 button')]; if(!document.querySelector('#end').hidden){log.push('END CARD');return} if(o.length){const c=choices.shift()??0; const k=typeof c==='string'?o.findIndex(b=>b.textContent.includes(c)):c; log.push('   ? '+o.map(b=>b.textContent).join(' | ')+' -> '+(o[k]?.textContent)); if(!o[k]) return; o[k].click(); await T(.1); continue}
     if(document.querySelector('#say').hidden){ await T(.4); if(!game.busy) return; if(document.querySelector('#say').hidden) continue } game.use(); await T(.05); const s=say(); if(s&&s!==log.at(-1)) log.push(s); game.use(); await T(.05) } };
+setInterval(()=>{const o=document.querySelector('#open'); if(o&&!o.hidden&&!window.keepCards) document.querySelector('#openS').click()},40);
 window.draw=()=>{game.st.pan=null;game.draw();game.draw()};'''
 def session(fn,w=390,h=700,dpr=2,state=None,touch=True):
     with sync_playwright() as p:

@@ -34,7 +34,7 @@ h1,h2{font-family:Marcellus,Georgia,serif;font-weight:400;margin:0;line-height:1
   <div id="go"><div id="msg" hidden></div><div id="bar"><i></i></div><button class="big" id="cont" hidden>Continue</button><button class="big" id="start" hidden>Start</button><button id="dayB" hidden>Try the tide book <span>New, one short day</span></button></div>
 </section>
 <style>
-main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto auto}
 #stage{position:relative;overflow:hidden;background:#0a2329}
 #stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.retro canvas{image-rendering:pixelated}
 #hint{position:absolute;left:0;top:0;padding:5px 12px;border-radius:16px;background:var(--stone);color:var(--ink);font-weight:600;font-size:14px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s}#hint.on{opacity:1}
@@ -55,6 +55,9 @@ main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
   <div id="say" hidden aria-live="polite"><div id="who"></div><div id="line"></div><div id="opts2"></div><i id="more" hidden></i></div>
 </section>
 <style>
+#aim{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:baseline;text-align:left;padding:8px 16px;height:84px;overflow:hidden;align-content:center;background:var(--stone);color:var(--ink);font-size:16px;line-height:1.3;width:100%}#aim b{color:#a53216;font-weight:600}#aim.fresh{animation:fresh 1.6s ease-out}@keyframes fresh{0%,45%{background:#ffc4b3}}
+.mk{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2}.mk::before{content:"";position:absolute;left:-9px;top:-20px;width:18px;height:18px;background:var(--coral);border:2.5px solid #fff;border-radius:3px;transform:rotate(45deg);animation:hop .7s infinite alternate ease-in-out}@keyframes hop{to{top:-28px}}
+.mk.off::before{left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;animation:none;transform:none}.mk.off::after{content:"";position:absolute;left:-5px;top:-9px;border:9px solid transparent;border-left:13px solid #fff;border-right:0}
 #pad{display:grid;grid-template-columns:132px minmax(0,1fr) 92px;gap:16px;align-items:center;padding:14px 16px 20px;background:var(--panel)}
 #stick{width:132px;height:132px;border-radius:50%;background:var(--deep);border:2px solid var(--line);position:relative;touch-action:none;cursor:grab}
 #stick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:var(--stone);box-shadow:0 4px 0 #0a262c}
@@ -64,12 +67,13 @@ main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #act{width:92px;height:92px;border-radius:50%;background:var(--coral);color:#33100a;font-weight:600;font-size:18px;box-shadow:0 5px 0 #b63d25}#act:active{transform:translateY(3px);box-shadow:0 2px 0 #b63d25}
 #act:disabled{background:var(--deep);color:#7ea3a5;box-shadow:none;border:2px solid var(--line);cursor:default}
 @media (min-aspect-ratio:11/10){
- main{grid-template-rows:minmax(0,1fr)}#stage,#pad{grid-area:1/1}
+ main{grid-template-rows:minmax(0,1fr)}#stage,#pad,#aim{grid-area:1/1}#aim{align-self:start;justify-self:start;z-index:3;margin:16px 0 0 16px;width:auto;max-width:min(430px,44%);border-radius:8px;height:auto;padding:11px 16px;font-size:15px}#pops{top:96px}
  #pad{pointer-events:none;background:none;align-content:space-between;grid-template-columns:auto minmax(0,1fr) auto;padding:16px;z-index:2}#pad>*{pointer-events:auto}
  #side{grid-row:1;grid-column:3;grid-auto-flow:column;justify-self:end}#side button{width:92px}#stick{grid-row:2;grid-column:1;opacity:.92}#act{grid-row:2;grid-column:3;justify-self:end;align-self:end}
  #say{width:min(600px,calc(100% - 320px))}
 }
 </style>
+<button id="aim" hidden><b>Goal</b><span id="aimT" aria-live="polite"></span></button>
 <section id="pad" aria-label="Controls">
   <div id="stick" role="application" aria-label="Movement stick. Arrow keys also work."><i></i></div>
   <div id="side"><button id="bagB">Bag</button><button id="menuB">Menu</button></div>
@@ -90,8 +94,12 @@ main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
 #book{display:grid;gap:16px}#page{background:var(--stone);color:var(--ink);border-radius:4px;padding:16px 18px 18px;display:grid;gap:4px}#page p{margin:8px 0 0;font-size:15px}
 .ln{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:center;min-height:58px;border-bottom:1px solid #b9a984}.ln span{font-weight:500}.ln b{font:400 27px/1 Marcellus,Georgia,serif;color:#1f6270}.pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pick button{min-height:46px;border-radius:6px;background:#1f6270;color:#fff;font-weight:600}
 #wants{list-style:none;margin:0;padding:0;display:grid;gap:12px}#wants li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px}#wants span{grid-column:1;color:var(--soft)}#wants em{grid-column:2;grid-row:1/3;align-self:center;font-style:normal;font-size:14px;padding:4px 10px;border-radius:12px;border:1px solid var(--line)}#wants em.yes{background:var(--panel);border-color:var(--coral)}#wants em.ok{background:var(--stone);color:var(--ink)}
-#goal2{margin:0}#hintT2{display:grid;gap:8px}#hintT2 p{margin:0;padding-left:14px;border-left:3px solid var(--coral)}#hintT2:empty,#bookI:empty{display:none}#hintB2,#home{min-height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--line);font-weight:500}#hintB2{justify-self:start}#home{width:100%}
+#goal2{margin:0}#hintT2{display:grid;gap:8px}#hintT2 p{margin:0;padding-left:14px;border-left:3px solid var(--coral)}#hintT2:empty,#bookI:empty{display:none}#hintB2,#home,#about{min-height:46px;padding:0 18px;border-radius:23px;border:2px solid var(--line);font-weight:500}#hintB2{justify-self:start}#home,#about{width:100%}
 #menu p{margin:0;color:var(--soft)}#bag,#menu{display:grid;gap:18px}
+#open{position:fixed;inset:0;z-index:18;display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--deep)}#openI{min-height:0}#open>div:last-child{padding:22px 22px max(24px,env(safe-area-inset-bottom));display:grid;gap:14px;width:min(620px,100%);margin:0 auto;min-height:330px;align-content:space-between}#open h2{font-size:clamp(32px,9vw,44px)}#openP{display:grid;gap:10px;font-size:18px}#openP p{margin:0}#openF{display:grid;grid-template-columns:1fr auto auto;gap:14px;align-items:center}#openD{display:flex;gap:7px}#openD i{width:9px;height:9px;border-radius:50%;background:var(--line)}#openD i.on{background:var(--coral)}#openS{min-height:48px;padding:0 10px;color:var(--soft);font-weight:500}
+@media (min-aspect-ratio:11/10){#open{grid-template-rows:none;grid-template-columns:1.2fr 1fr}#open>div:last-child{align-content:center;padding:32px;gap:24px}}
+@media (max-height:440px){#open>div:last-child{padding:14px 24px;gap:12px;min-height:0;overflow-y:auto}#open h2{font-size:28px}#openP{font-size:16px;gap:6px}}
+@media (max-width:400px){#aim{font-size:14.5px;gap:8px}}
 #end{position:fixed;inset:0;z-index:15;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;padding:24px;background:rgba(7,28,33,.72)}#end h1{font-size:clamp(38px,11vw,64px)}#end p{margin:0 0 10px;font-size:18px;max-width:22em}
 </style>
 <section id="sheet" hidden><div>
@@ -104,9 +112,11 @@ main{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
   <div id="menu"><h2>Menu</h2>
     <div><h3>See how the picture works</h3><div id="views" role="group" aria-label="What to show"><button data-v="0" aria-pressed="true">Picture</button><button data-v="1" aria-pressed="false">Depth map</button><button data-v="2" aria-pressed="false">Walkmesh</button></div></div>
     <div><button class="tog" id="snd" role="switch" aria-checked="true"><i></i>Sound</button><button class="tog" id="occ" role="switch" aria-checked="true"><i></i>Walk behind objects</button><button class="tog" id="retro" role="switch" aria-checked="false"><i></i>1999 mode</button></div>
+    <button id="about">What is going on? The story so far</button>
     <p>The game saves on this device after every conversation and every door.</p><button id="again">Start the game over</button><button id="home">Back to the title</button></div>
   <button class="big" id="shut">Back to the game</button>
 </div></section>
+<section id="open" hidden aria-label="Introduction"><div id="openI"></div><div><h2 id="openH"></h2><div id="openP" aria-live="polite"></div><div id="openF"><div id="openD" aria-hidden="true"></div><button id="openS">Skip</button><button class="big" id="openN">Next</button></div></div></section>
 <section id="end" hidden><h1 id="endT"></h1><p id="endP"></p><button class="big" id="keep">Keep exploring</button><button class="big ghost" id="replay">Play from the start</button></section>
 <script type="module">
 const fail=e=>{console.error(e); const m=document.querySelector('#msg'); m.hidden=false; m.textContent='The game could not load. Check your connection, then reload the page.'; document.querySelector('#bar').hidden=true};
